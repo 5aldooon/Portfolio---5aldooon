@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5aldooon | Portfolio</title>
+    <meta name="description" content="بورتفوليو 5aldooon - مصمم جرافيك ومبرمج C++ وطالب تكنولوجيا تعليم">
+    <meta name="keywords" content="5aldooon, portfolio, جرافيك, C++, تصميم مواقع, موشن جرافيك">
+    <meta property="og:title" content="5aldooon | Portfolio">
+    <meta property="og:description" content="طالب شغوف بعالم التقنية والتصميم">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5ebca9',
+                        secondary: '#81a1c1',
+                        accent1: '#38bdf8',
+                        accent2: '#6366f1',
+                        's0': '#111113', 's1': '#16161a', 's2': '#1c1c21',
+                        't1': '#e5e9f0', 't2': '#d8dee9', 't3': '#94a3b8',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Kufi Arabic', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-panel: #0a0a0a;
+            --bg-panel-light: #121212;
+            --bg-glow: #080808;
+            --text-main: #e5e9f0;
+            --text-muted: #94a3b8;
+            --text-muted-rgb: 148, 163, 184;
+            --primary: #5ebca9;
+            --primary-hover: #489c8a;
+            --secondary: #81a1c1;
+            --primary-rgb: 94, 188, 169;
+            --secondary-rgb: 129, 161, 193;
+            --border-color: rgba(255, 255, 255, .08);
+            --glass-bg: rgba(255, 255, 255, .03);
+            --nav-bg: rgba(0, 0, 0, .85);
+            --drawer-bg: #050505;
+            --modal-bg: #050505;
+            --overlay-bg: rgba(0, 0, 0, .90);
+            --pimg-border: #000000;
+            --scrollbar-thumb: #2d333b;
+            --glass-hover: rgba(255, 255, 255, .05);
+            --glass-border-hover: rgba(255, 255, 255, .12);
+            --icon-bg: rgba(255, 255, 255, .04);
+            --accent-1: #38bdf8;
+            --accent-1-rgb: 56, 189, 248;
+            --accent-2: #6366f1;
+            --accent-2-rgb: 99, 102, 241;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+            color: var(--text-main);
+            background: var(--bg-main);
+            overflow-x: hidden;
+            cursor: none
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--bg-panel-light) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 100%, var(--bg-panel) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 40% at 10% 60%, var(--bg-glow) 0%, transparent 50%),
+                var(--bg-main);
+            z-index: -2
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: .02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: -1;
+            pointer-events: none
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 99px
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important
+            }
+
+            .pw {
+                animation: none !important
+            }
+
+            .glow-ring,
+            .glow-ring-2,
+            .glow-ring-3 {
+                animation: none !important
+            }
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-1);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform .1s ease
+        }
+
+        .cursor-outline {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(var(--accent-1-rgb), .5);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease, width .2s, height .2s, border-color .2s
+        }
+
+        .cursor-hover .cursor-outline {
+            width: 50px;
+            height: 50px;
+            border-color: var(--accent-1);
+            background: rgba(var(--accent-1-rgb), .05)
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px)
+        }
+
+        .preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: opacity .8s ease, visibility .8s ease
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .pre-text {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: .1em;
+            direction: ltr;
+            display: flex;
+            gap: 2px
+        }
+
+        .pre-text span {
+            display: inline-block;
+            opacity: 0;
+            animation: preIn .4s ease forwards
+        }
+
+        @keyframes preIn {
+            to {
+                opacity: 1
+            }
+        }
+
+        .pre-bar {
+            width: 100px;
+            height: 2px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .pre-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 99px;
+            background: linear-gradient(to left, var(--accent-1), var(--accent-2));
+            animation: preB 1.6s ease forwards
+        }
+
+        @keyframes preB {
+            to {
+                width: 100%
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            transition: all .4s ease
+        }
+
+        .navbar.scrolled {
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-hover);
+            padding: .8rem 2rem
+        }
+
+        .nl {
+            position: relative;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: .875rem;
+            transition: color .3s;
+            padding: .3rem 0
+        }
+
+        .nl::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent-1);
+            border-radius: 99px;
+            transition: width .4s cubic-bezier(0.16, 1, 0.3, 1)
+        }
+
+        .nl:hover,
+        .nl.active {
+            color: var(--text-main)
+        }
+
+        .nl:hover::after,
+        .nl.active::after {
+            width: 100%
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent-1-rgb), .05) 0%, transparent 70%);
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none
+        }
+
+        .pw {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            animation: pf 6s ease-in-out infinite;
+            transition: transform .4s cubic-bezier(.25, .46, .45, .94)
+        }
+
+        .pw:hover {
+            transform: scale(1.03) translateY(-8px);
+            animation-play-state: paused
+        }
+
+        @keyframes pf {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        .glow-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), transparent 30%, transparent 70%, var(--accent-1));
+            animation: gr 3s linear infinite;
+            filter: blur(1.5px);
+            opacity: .8;
+            transition: opacity .4s, filter .4s
+        }
+
+        .pw:hover .glow-ring {
+            opacity: 1;
+            filter: blur(.5px)
+        }
+
+        .glow-ring-2 {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, transparent, rgba(var(--accent-1-rgb), .12), transparent 40%, transparent 60%, rgba(var(--accent-2-rgb), .12), transparent);
+            animation: gr 6s linear infinite reverse;
+            filter: blur(6px);
+            transition: opacity .4s
+        }
+
+        .pw:hover .glow-ring-2 {
+            opacity: 1.5
+        }
+
+        .glow-ring-3 {
+            position: absolute;
+            inset: -28px;
+            border-radius: 50%;
+            background: conic-gradient(from 90deg, transparent 60%, rgba(var(--accent-1-rgb), .06), transparent 80%);
+            animation: gr 10s linear infinite;
+            filter: blur(12px);
+            transition: opacity .4s
+        }
+
+        .pw:hover .glow-ring-3 {
+            opacity: 2
+        }
+
+        @keyframes gr {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .pimg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--pimg-border);
+            z-index: 2;
+            transition: box-shadow .5s ease
+        }
+
+        .pw:hover .pimg {
+            box-shadow: 0 0 60px rgba(var(--accent-1-rgb), .15), 0 0 120px rgba(var(--accent-2-rgb), .08)
+        }
+
+        .hero-badge {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: .3s
+        }
+
+        .hero-h1 {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: .5s
+        }
+
+        .hero-typing {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: .7s
+        }
+
+        .hero-desc {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: .9s
+        }
+
+        .hero-btn {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: 1.1s
+        }
+
+        .hero-socials {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeUp .8s ease forwards;
+            animation-delay: 1.3s
+        }
+
+        .hero-img {
+            opacity: 0;
+            transform: scale(.8) translateY(30px);
+            animation: heroImgIn 1s cubic-bezier(.25, .46, .45, .94) forwards;
+            animation-delay: .4s
+        }
+
+        @keyframes heroFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes heroImgIn {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--accent-1);
+            margin-right: 3px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btn-p {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .75rem 1.8rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: var(--bg-main);
+            font-weight: 600;
+            font-size: .9rem;
+            border: none;
+            cursor: none;
+            transition: all .5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden
+        }
+
+        .btn-p::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .2), transparent);
+            opacity: 0;
+            transition: opacity .4s
+        }
+
+        .btn-p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(var(--accent-1-rgb), .2)
+        }
+
+        .btn-p:hover::before {
+            opacity: 1
+        }
+
+        .btn-p:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(var(--accent-1-rgb), .15)
+        }
+
+        .sl {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .35rem .9rem;
+            border-radius: 99px;
+            font-size: .8rem;
+            font-weight: 600;
+            background: rgba(var(--accent-1-rgb), .08);
+            color: var(--accent-1);
+            border: 1px solid rgba(var(--accent-1-rgb), .15)
+        }
+
+        .sh {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-top: 1rem
+        }
+
+        .sb {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.85
+        }
+
+        .sc {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            transition: all .4s cubic-bezier(.25, .46, .45, .94);
+            position: relative;
+            overflow: hidden
+        }
+
+        .sc::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(to left, var(--accent-1), var(--accent-2));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .4s
+        }
+
+        .sc:hover {
+            background: var(--glass-hover);
+            border-color: var(--glass-border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .2)
+        }
+
+        .sc:hover::before {
+            transform: scaleX(1)
+        }
+
+        .sib {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform .3s
+        }
+
+        .sc:hover .sib {
+            transform: scale(1.1) rotate(-3deg)
+        }
+
+        .pt {
+            width: 100%;
+            height: 4px;
+            border-radius: 99px;
+            background: var(--border-color);
+            overflow: hidden;
+            margin-top: .75rem
+        }
+
+        .pfl {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(to left, var(--accent-1), var(--accent-2));
+            width: 0;
+            transition: width 1.5s cubic-bezier(.25, .46, .45, .94)
+        }
+
+        .tc {
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            transition: all .5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: none;
+            position: relative;
+            overflow: hidden
+        }
+
+        .tc:hover {
+            background: var(--glass-hover);
+            border-color: rgba(var(--accent-1-rgb), .2);
+            transform: translateY(-3px) translateX(2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .15)
+        }
+
+        .tc:active {
+            transform: translateY(-1px)
+        }
+
+        .tib {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: transform .3s
+        }
+
+        .tc:hover .tib {
+            transform: scale(1.1)
+        }
+
+        .tc-arrow {
+            margin-right: auto;
+            color: var(--text-muted);
+            font-size: .85rem;
+            transition: all .4s;
+            opacity: 0;
+            transform: translateX(5px)
+        }
+
+        .tc:hover .tc-arrow {
+            opacity: 1;
+            transform: translateX(0);
+            color: var(--accent-1)
+        }
+
+        .sn {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .fi {
+            width: 100%;
+            padding: .8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--glass-bg);
+            font-family: inherit;
+            font-size: .9rem;
+            color: var(--text-main);
+            transition: all .35s;
+            outline: none;
+            backdrop-filter: blur(8px)
+        }
+
+        .fi:focus {
+            border-color: rgba(var(--accent-1-rgb), .4);
+            box-shadow: 0 0 0 3px rgba(var(--accent-1-rgb), .08);
+            background: var(--glass-hover)
+        }
+
+        .sbtn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--icon-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            transition: all .35s cubic-bezier(.25, .46, .45, .94);
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        .sbtn:hover {
+            background: rgba(var(--accent-1-rgb), .1);
+            border-color: rgba(var(--accent-1-rgb), .3);
+            color: var(--accent-1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(var(--accent-1-rgb), .1)
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .d1 {
+            transition-delay: .1s
+        }
+
+        .d2 {
+            transition-delay: .2s
+        }
+
+        .d3 {
+            transition-delay: .3s
+        }
+
+        .d4 {
+            transition-delay: .4s
+        }
+
+        .d5 {
+            transition-delay: .5s
+        }
+
+        .d6 {
+            transition-delay: .6s
+        }
+
+        .btt {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 50;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all .35s;
+            backdrop-filter: blur(8px)
+        }
+
+        .btt.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0)
+        }
+
+        .btt:hover {
+            background: rgba(var(--accent-1-rgb), .1);
+            border-color: rgba(var(--accent-1-rgb), .3);
+            color: var(--accent-1);
+            transform: translateY(-3px)
+        }
+
+        .mo {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: var(--overlay-bg);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all .3s
+        }
+
+        .mo.open {
+            opacity: 1;
+            visibility: visible
+        }
+
+        .md-drawer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 280px;
+            background: var(--drawer-bg);
+            border-left: 1px solid var(--border-color);
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform .4s cubic-bezier(.25, .46, .45, .94)
+        }
+
+        .mo.open .md-drawer {
+            transform: translateX(0)
+        }
+
+        .sd {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to left, transparent, var(--border-color), transparent)
+        }
+
+        .info-card {
+            transition: all .3s cubic-bezier(.25, .46, .45, .94)
+        }
+
+        .info-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px);
+            border-color: var(--glass-border-hover)
+        }
+
+        .road-card {
+            transition: all .4s cubic-bezier(.25, .46, .45, .94)
+        }
+
+        .road-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px);
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, .2)
+        }
+
+        .pm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: var(--overlay-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all .4s cubic-bezier(.25, .46, .45, .94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem
+        }
+
+        .pm-overlay.open {
+            opacity: 1;
+            visibility: visible
+        }
+
+        .pm-panel {
+            background: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow: hidden;
+            transform: scale(.9) translateY(30px);
+            transition: transform .4s cubic-bezier(.25, .46, .45, .94);
+            display: flex;
+            flex-direction: column
+        }
+
+        .pm-overlay.open .pm-panel {
+            transform: scale(1) translateY(0)
+        }
+
+        .pm-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0
+        }
+
+        .pm-body {
+            padding: 1.5rem 2rem;
+            overflow-y: auto;
+            flex: 1
+        }
+
+        .pm-body::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .pm-body::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 99px
+        }
+
+        .pm-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all .3s;
+            font-size: 1.1rem;
+            flex-shrink: 0
+        }
+
+        .pm-close:hover {
+            background: rgba(239, 68, 68, .1);
+            border-color: rgba(239, 68, 68, .3);
+            color: #ef4444
+        }
+
+        .port-item {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--glass-bg);
+            transition: all .35s cubic-bezier(.25, .46, .45, .94);
+            cursor: pointer
+        }
+
+        .port-item:hover {
+            border-color: rgba(var(--accent-1-rgb), .2);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, .25)
+        }
+
+        .port-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform .5s
+        }
+
+        .port-item:hover img {
+            transform: scale(1.05)
+        }
+
+        .empty-state {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: border-color .3s
+        }
+
+        .empty-state:hover {
+            border-color: rgba(var(--accent-1-rgb), .15)
+        }
+
+        .port-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .2rem .6rem;
+            border-radius: 6px;
+            font-size: .65rem;
+            font-weight: 600;
+            margin-top: .4rem
+        }
+
+        @media(max-width:768px) {
+            .sh {
+                font-size: 1.75rem
+            }
+
+            .pw {
+                width: 200px;
+                height: 200px
+            }
+
+            .sn {
+                font-size: 1.8rem
+            }
+
+            .hero {
+                padding-top: 5rem
+            }
+
+            .pm-header {
+                padding: 1rem 1.2rem
+            }
+
+            .pm-body {
+                padding: 1rem 1.2rem
+            }
+
+            .port-item img {
+                height: 140px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <div class="preloader" id="preloader">
+        <div class="pre-text">
+            <span style="animation-delay:0s;color:var(--accent-1)">5</span><span
+                style="animation-delay:.05s">a</span><span style="animation-delay:.1s">l</span><span
+                style="animation-delay:.15s">d</span><span
+                style="animation-delay:.2s;color:var(--accent-2)">o</span><span
+                style="animation-delay:.25s">o</span><span style="animation-delay:.3s">o</span><span
+                style="animation-delay:.35s;color:var(--accent-1)">n</span>
+        </div>
+        <div class="pre-bar">
+            <div class="pre-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#" class="text-lg font-bold font-inter tracking-wide"
+                style="color:var(--accent-1);direction:ltr">5aldooon</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nl active">الرئيسية</a>
+                <a href="#about" class="nl">عني</a>
+                <a href="#skills" class="nl">المهارات</a>
+                <a href="#tools" class="nl">أعمالي</a>
+                <a href="#contact" class="nl">تواصل</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="btn-p hidden md:inline-flex" style="padding:.55rem 1.4rem;font-size:.8rem">
+                    <iconify-icon icon="lucide:send" style="font-size:.85rem"></iconify-icon> تواصل معي
+                </a>
+                <div class="md:hidden flex items-center gap-4 text-xl" style="color:var(--text-main)">
+                    <button onclick="toggleM()" class="flex items-center"><iconify-icon
+                            icon="lucide:menu"></iconify-icon></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mo" id="mm" onclick="closeM(event)">
+        <div class="md-drawer">
+            <div class="flex items-center justify-between mb-8">
+                <span class="text-base font-bold font-inter" style="color:var(--accent-1);direction:ltr">5aldooon</span>
+                <button onclick="toggleM()" class="text-xl" style="color:var(--text-main)"><iconify-icon
+                        icon="lucide:x"></iconify-icon></button>
+            </div>
+            <div class="flex flex-col gap-1">
+                <a href="#home" onclick="toggleM()" class="py-2.5 px-3 rounded-lg transition-all text-sm"
+                    style="color:var(--text-muted)">الرئيسية</a>
+                <a href="#about" onclick="toggleM()" class="py-2.5 px-3 rounded-lg transition-all text-sm"
+                    style="color:var(--text-muted)">عني</a>
+                <a href="#skills" onclick="toggleM()" class="py-2.5 px-3 rounded-lg transition-all text-sm"
+                    style="color:var(--text-muted)">المهارات</a>
+                <a href="#tools" onclick="toggleM()" class="py-2.5 px-3 rounded-lg transition-all text-sm"
+                    style="color:var(--text-muted)">أعمالي</a>
+                <a href="#contact" onclick="toggleM()" class="py-2.5 px-3 rounded-lg transition-all text-sm"
+                    style="color:var(--text-muted)">تواصل</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero px-6" id="home">
+        <div class="hero-glow"></div>
+        <div class="max-w-6xl mx-auto w-full relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
+                <div class="flex-1 text-center lg:text-right order-2 lg:order-1">
+                    <div class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs mb-8"
+                        style="background:rgba(var(--accent-1-rgb),.06);border:1px solid rgba(var(--accent-1-rgb),.12);color:var(--accent-1)">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                            style="animation:blink 2s ease infinite"></span>
+                        متاح للعمل والتعاون
+                    </div>
+                    <h1 class="hero-h1 text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-tight mb-5"
+                        style="color:var(--text-main)">
+                        مرحباً، أنا<br>
+                        <span
+                            style="background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">5aldooon</span>
+                    </h1>
+                    <div class="hero-typing text-lg md:text-xl font-light mb-8 h-8" style="color:var(--text-muted)">
+                        <span id="tt"></span><span class="typing-cursor"></span>
+                    </div>
+                    <p class="hero-desc leading-relaxed mb-10 max-w-md mx-auto lg:mx-0" style="color:var(--text-muted)">
+                        طالب بالسنة الثالثة – تكنولوجيا التعليم – شعبة الحاسب الآلي. شغوف بعالم التقنية والتصميم، أسعى
+                        دائماً لتطوير نفسي وتعلم الجديد.
+                    </p>
+                    <div class="hero-btn flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
+                        <a href="#tools" class="btn-p"><iconify-icon icon="lucide:briefcase"></iconify-icon> شوف
+                            أعمالي</a>
+                    </div>
+                    <div class="hero-socials flex items-center gap-2.5 mt-10 justify-center lg:justify-start">
+                        <a href="https://github.com/5aldooon" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:github"></iconify-icon></a>
+                        <a href="https://linkedin.com/in/5aldooon" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:linkedin"></iconify-icon></a>
+                        <a href="https://wa.me/201115182924" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:whatsapp"></iconify-icon></a>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 order-1 lg:order-2 hero-img">
+                    <div class="pw">
+                        <div class="glow-ring-3"></div>
+                        <div class="glow-ring-2"></div>
+                        <div class="glow-ring"></div>
+                        <img src="https://z-cdn-media.chatglm.cn/files/1ab29c1a-8882-4276-9b58-a2a9deeaf51a.jpeg?auth_key=1878285634-7b19ca2d48b84ede82001febb9227d50-0-4d804b0a35dbf88a729cc303c33df82a"
+                            alt="5aldooon" class="pimg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-24 px-6" id="about">
+        <div class="max-w-3xl mx-auto">
+            <div class="reveal">
+                <div class="sl"><iconify-icon icon="lucide:user" style="font-size:.8rem"></iconify-icon> نبذة عني</div>
+                <h2 class="sh">طالب مصرى شغوف<br>بعالم <span style="color:var(--accent-1)">التقنية</span></h2>
+            </div>
+            <div class="reveal d1">
+                <p class="sb mb-4 mt-4">أنا <strong style="color:var(--text-main)">5aldooon</strong>، طالب بالسنة
+                    الثالثة في كلية التربية النوعية – قسم تكنولوجيا التعليم – شعبة الحاسب الآلي. أؤمن بأن التقنية هي لغة
+                    العصر، وأسعى لتطوير ذاتي باستمرار في مجالات البرمجة وتصميم الجرافيك وتطوير الويب.</p>
+                <p class="sb mb-8">أمتلك شغفاً حقيقياً بحل المشكلات باستخدام لغات البرمجة، وخاصة <strong
+                        style="color:var(--text-main)">C++</strong>، بالإضافة إلى مهارات تصميمية متنوعة تجمع بين الإبداع
+                    والتقنية. أعمل حالياً على التعمق في مجال تصميم وإنشاء المواقع الاحترافية.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-8 reveal d2">
+                <div class="glass info-card rounded-xl p-3.5 flex items-center gap-2.5">
+                    <iconify-icon icon="lucide:map-pin" style="color:var(--accent-1);font-size:.95rem"></iconify-icon>
+                    <div>
+                        <p class="text-[10px]" style="color:var(--text-muted)">الموقع</p>
+                        <p class="text-xs font-semibold" style="color:var(--text-main)">مصر 🇪🇬</p>
+                    </div>
+                </div>
+                <div class="glass info-card rounded-xl p-3.5 flex items-center gap-2.5">
+                    <iconify-icon icon="lucide:book-open" style="color:var(--accent-2);font-size:.95rem"></iconify-icon>
+                    <div>
+                        <p class="text-[10px]" style="color:var(--text-muted)">الفرقة</p>
+                        <p class="text-xs font-semibold" style="color:var(--text-main)">الثالثة</p>
+                    </div>
+                </div>
+                <div class="glass info-card rounded-xl p-3.5 flex items-center gap-2.5">
+                    <iconify-icon icon="lucide:cpu" style="color:var(--accent-1);font-size:.95rem"></iconify-icon>
+                    <div>
+                        <p class="text-[10px]" style="color:var(--text-muted)">القسم</p>
+                        <p class="text-xs font-semibold" style="color:var(--text-main)">الحاسب الآلي</p>
+                    </div>
+                </div>
+                <div class="glass info-card rounded-xl p-3.5 flex items-center gap-2.5">
+                    <iconify-icon icon="lucide:heart" style="color:#f472b6;font-size:.95rem"></iconify-icon>
+                    <div>
+                        <p class="text-[10px]" style="color:var(--text-muted)">الشغف</p>
+                        <p class="text-xs font-semibold" style="color:var(--text-main)">IT & Design</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal d3"><a href="#tools" class="btn-p"><iconify-icon icon="lucide:sparkles"></iconify-icon>
+                    شوف أعمالي</a></div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass rounded-2xl reveal" style="padding:0;overflow:hidden">
+                <div class="grid grid-cols-2 md:grid-cols-4">
+                    <div class="text-center py-8 px-4" style="border-left:1px solid var(--border-color)">
+                        <div class="sn" data-count="11">0</div>
+                        <p class="text-xs mt-1" style="color:var(--text-muted)">أدوات & تطبيقات</p>
+                    </div>
+                    <div class="text-center py-8 px-4" style="border-left:1px solid var(--border-color)">
+                        <div class="sn" data-count="3">0</div>
+                        <p class="text-xs mt-1" style="color:var(--text-muted)">سنوات أكاديمية</p>
+                    </div>
+                    <div class="text-center py-8 px-4" style="border-left:1px solid var(--border-color)">
+                        <div class="sn" data-count="5">0</div>
+                        <p class="text-xs mt-1" style="color:var(--text-muted)">مجالات شغف</p>
+                    </div>
+                    <div class="text-center py-8 px-4">
+                        <div class="sn" data-count="100">0</div>
+                        <p class="text-xs mt-1" style="color:var(--text-muted)">% التزام بالتطوير</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-24 px-6" id="skills">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <div class="sl mx-auto"><iconify-icon icon="lucide:zap" style="font-size:.8rem"></iconify-icon> المهارات
+                </div>
+                <h2 class="sh">ماذا أتقن؟</h2>
+                <p class="sb max-w-lg mx-auto mt-3">مجموعة متنوعة من المهارات التقنية والإبداعية أكتسبتها خلال رحلتي
+                    الأكاديمية والتعلم الذاتي</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="sc reveal d1">
+                    <div class="sib" style="background:rgba(var(--accent-1-rgb),.1);color:var(--accent-1)"><iconify-icon
+                            icon="lucide:code-2"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">البرمجة بـ C++</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">حل المشكلات بالخوارزميات
+                        وهياكل البيانات، وأكواد نظيفة وفعالة.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="75"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">متوسط – متقدم</span>
+                </div>
+                <div class="sc reveal d2">
+                    <div class="sib" style="background:rgba(var(--accent-2-rgb),.1);color:var(--accent-2)"><iconify-icon
+                            icon="lucide:layout"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">تصميم المواقع</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">واجهات مستخدم جذابة وتجربة
+                        مستخدم مميزة بأحدث التقنيات.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="60"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">مبتدئ – متوسط</span>
+                </div>
+                <div class="sc reveal d3">
+                    <div class="sib" style="background:rgba(251,191,36,.1);color:#fbbf24"><iconify-icon
+                            icon="lucide:palette"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">الجرافيك ديزاين</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">هويات بصرية وتصاميم تسويقية
+                        ومطبوعات إبداعية.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="80"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">متقدم</span>
+                </div>
+                <div class="sc reveal d4">
+                    <div class="sib" style="background:rgba(20,184,166,.1);color:#14b8a6"><iconify-icon
+                            icon="lucide:box"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">التصميم ثلاثي الأبعاد</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">نمذجة 3D باستخدام 3ds Max
+                        لإنشاء مشاهد احترافية.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="55"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">مبتدئ – متوسط</span>
+                </div>
+                <div class="sc reveal d5">
+                    <div class="sib" style="background:rgba(244,114,182,.1);color:#f472b6"><iconify-icon
+                            icon="lucide:video"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">مونتاج الفيديو</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">تحرير ومونتاج بالـ After
+                        Effects والتصميم الحركي.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="65"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">متوسط</span>
+                </div>
+                <div class="sc reveal d6">
+                    <div class="sib" style="background:rgba(52,211,153,.1);color:#34d399"><iconify-icon
+                            icon="lucide:database"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-1.5" style="color:var(--text-main)">قواعد البيانات</h3>
+                    <p class="text-sm leading-relaxed mb-1" style="color:var(--text-muted)">إنشاء وإدارة قواعد البيانات
+                        باستخدام SQL Server و Access.</p>
+                    <div class="pt">
+                        <div class="pfl" data-width="60"></div>
+                    </div>
+                    <span class="text-[11px] mt-1 block" style="color:var(--text-muted)">مبتدئ – متوسط</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-24 px-6" id="tools">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-6 reveal">
+                <div class="sl mx-auto"><iconify-icon icon="lucide:briefcase" style="font-size:.8rem"></iconify-icon>
+                    أعمالي</div>
+                <h2 class="sh">شغلي في كل برنامج</h2>
+                <p class="sb max-w-lg mx-auto mt-3 mb-2">اضغط على أي برنامج عشان تشوف أعمالي فيه</p>
+            </div>
+
+            <div class="mb-8 reveal">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2" style="color:var(--text-main)">
+                    <iconify-icon icon="lucide:terminal" style="color:var(--accent-1);font-size:1rem"></iconify-icon>
+                    بيئات التطوير والبرمجة
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="tc"
+                        onclick="openPM('vs','Visual Studio','بيئة تطوير متكاملة','rgba(168,85,247,.1)','#a855f7','simple-icons:visualstudio')">
+                        <div class="tib" style="background:rgba(168,85,247,.1);color:#a855f7"><iconify-icon
+                                icon="simple-icons:visualstudio"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Visual Studio</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">بيئة تطوير متكاملة</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('vsc','VS Code','محرر أكواد خفيف وقوي','rgba(var(--accent-1-rgb),.1)','var(--accent-1)','simple-icons:visualstudiocode')">
+                        <div class="tib" style="background:rgba(var(--accent-1-rgb),.1);color:var(--accent-1)">
+                            <iconify-icon icon="simple-icons:visualstudiocode"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">VS Code</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">محرر أكواد خفيف وقوي</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('sql','SQL Server','إدارة قواعد البيانات','rgba(239,68,68,.1)','#ef4444','simple-icons:microsoftsqlserver')">
+                        <div class="tib" style="background:rgba(239,68,68,.1);color:#ef4444"><iconify-icon
+                                icon="simple-icons:microsoftsqlserver"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">SQL Server</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">إدارة قواعد البيانات</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8 reveal d1">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2" style="color:var(--text-main)">
+                    <iconify-icon icon="lucide:pen-tool" style="color:var(--accent-2);font-size:1rem"></iconify-icon>
+                    تطبيقات أدوبي
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="tc"
+                        onclick="openPM('ps','Photoshop','تعديل الصور والجرافيك','rgba(49,168,255,.1)','#31a8ff','simple-icons:adobephotoshop')">
+                        <div class="tib" style="background:rgba(49,168,255,.1);color:#31a8ff"><iconify-icon
+                                icon="simple-icons:adobephotoshop"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Photoshop</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">تعديل الصور والجرافيك</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('ai','Illustrator','الرسوم المتجهة والشعارات','rgba(255,154,0,.1)','#ff9a00','simple-icons:adobeillustrator')">
+                        <div class="tib" style="background:rgba(255,154,0,.1);color:#ff9a00"><iconify-icon
+                                icon="simple-icons:adobeillustrator"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Illustrator</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">الرسوم المتجهة والشعارات</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('ae','After Effects','الموشن جرافيك والتأثيرات','rgba(153,153,255,.1)','#9999ff','simple-icons:adobeaftereffects')">
+                        <div class="tib" style="background:rgba(153,153,255,.1);color:#9999ff"><iconify-icon
+                                icon="simple-icons:adobeaftereffects"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">After Effects</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">الموشن جرافيك والتأثيرات</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('id','InDesign','المطبوعات والمجلات','rgba(255,51,102,.1)','#ff3366','simple-icons:adobeindesign')">
+                        <div class="tib" style="background:rgba(255,51,102,.1);color:#ff3366"><iconify-icon
+                                icon="simple-icons:adobeindesign"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">InDesign</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">المطبوعات والمجلات</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8 reveal d2">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2" style="color:var(--text-main)">
+                    <iconify-icon icon="lucide:shapes" style="color:#14b8a6;font-size:1rem"></iconify-icon> أدوات
+                    التصميم والإبداع
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="tc"
+                        onclick="openPM('canva','Canva','تصميم سريع واحترافي','rgba(0,196,204,.1)','#00c4cc','simple-icons:canva')">
+                        <div class="tib" style="background:rgba(0,196,204,.1);color:#00c4cc"><iconify-icon
+                                icon="simple-icons:canva"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Canva</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">تصميم سريع واحترافي</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('max','3ds Max','التصميم ثلاثي الأبعاد','rgba(var(--accent-1-rgb),.1)','var(--accent-1)','simple-icons:autodesk')">
+                        <div class="tib" style="background:rgba(var(--accent-1-rgb),.1);color:var(--accent-1)">
+                            <iconify-icon icon="simple-icons:autodesk"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">3ds Max</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">التصميم ثلاثي الأبعاد</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal d3">
+                <h3 class="text-sm font-bold mb-4 flex items-center gap-2" style="color:var(--text-main)">
+                    <iconify-icon icon="lucide:file-text" style="color:var(--text-muted);font-size:1rem"></iconify-icon>
+                    مايكروسوفت أوفيس
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div class="tc"
+                        onclick="openPM('word','Word','معالجة النصوص','rgba(24,90,189,.1)','#5b9bd5','simple-icons:microsoftword')">
+                        <div class="tib" style="background:rgba(24,90,189,.1);color:#5b9bd5"><iconify-icon
+                                icon="simple-icons:microsoftword"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Word</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">معالجة النصوص</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('excel','Excel','الجداول والتحليل','rgba(33,115,70,.1)','#34d399','simple-icons:microsoftexcel')">
+                        <div class="tib" style="background:rgba(33,115,70,.1);color:#34d399"><iconify-icon
+                                icon="simple-icons:microsoftexcel"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Excel</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">الجداول والتحليل</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('ppt','PowerPoint','العروض التقديمية','rgba(210,71,38,.1)','#f87171','simple-icons:microsoftpowerpoint')">
+                        <div class="tib" style="background:rgba(210,71,38,.1);color:#f87171"><iconify-icon
+                                icon="simple-icons:microsoftpowerpoint"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">PowerPoint</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">العروض التقديمية</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                    <div class="tc"
+                        onclick="openPM('access','Access','قواعد البيانات المكتبية','rgba(164,55,58,.1)','#a4373a','simple-icons:microsoftaccess')">
+                        <div class="tib" style="background:rgba(164,55,58,.1);color:#a4373a"><iconify-icon
+                                icon="simple-icons:microsoftaccess"></iconify-icon></div>
+                        <div>
+                            <h4 class="font-semibold text-sm" style="color:var(--text-main)">Access</h4>
+                            <p class="text-[11px]" style="color:var(--text-muted)">قواعد البيانات المكتبية</p>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-left" class="tc-arrow"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <div class="sl mx-auto"><iconify-icon icon="lucide:rocket" style="font-size:.8rem"></iconify-icon> رحلة
+                    التعلم</div>
+                <h2 class="sh">طريقى للمستقبل</h2>
+                <p class="sb max-w-md mx-auto mt-3">خططي وطموحي في مجال التقنية والتصميم</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="glass road-card rounded-2xl p-6 reveal d1">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg mb-4"
+                        style="background:rgba(var(--accent-1-rgb),.1);color:var(--accent-1)"><iconify-icon
+                            icon="lucide:globe"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-2" style="color:var(--text-main)">تطوير الويب</h3>
+                    <p class="text-sm leading-relaxed" style="color:var(--text-muted)">التعمق في HTML, CSS, JavaScript
+                        وبناء مواقع تفاعلية.</p>
+                    <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold"
+                        style="color:var(--accent-1)">
+                        <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--accent-1)"></span>
+                        قيد التعلم الآن
+                    </div>
+                </div>
+                <div class="glass road-card rounded-2xl p-6 reveal d2">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg mb-4"
+                        style="background:rgba(var(--accent-2-rgb),.1);color:var(--accent-2)"><iconify-icon
+                            icon="lucide:server"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-2" style="color:var(--text-main)">Backend Development</h3>
+                    <p class="text-sm leading-relaxed" style="color:var(--text-muted)">تعلم تقنيات الخادم وقواعد
+                        البيانات المتقدمة.</p>
+                    <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold"
+                        style="color:var(--text-muted)"><iconify-icon icon="lucide:clock"
+                            style="font-size:.75rem"></iconify-icon> قريباً</div>
+                </div>
+                <div class="glass road-card rounded-2xl p-6 reveal d3">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg mb-4"
+                        style="background:rgba(20,184,166,.1);color:#14b8a6"><iconify-icon
+                            icon="lucide:sparkles"></iconify-icon></div>
+                    <h3 class="text-base font-bold mb-2" style="color:var(--text-main)">UI/UX Design</h3>
+                    <p class="text-sm leading-relaxed" style="color:var(--text-muted)">دراسة تجربة المستخدم وتصميم
+                        واجهات عالمية.</p>
+                    <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold"
+                        style="color:var(--text-muted)"><iconify-icon icon="lucide:clock"
+                            style="font-size:.75rem"></iconify-icon> قريباً</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <section class="py-24 px-6" id="contact">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <div class="reveal">
+                        <div class="sl"><iconify-icon icon="lucide:mail" style="font-size:.8rem"></iconify-icon> تواصل
+                            معي</div>
+                        <h2 class="sh">عاوز تتواصل معايا؟</h2>
+                        <p class="sb mb-10 mt-3">لو عندك مشروع أو فكرة أو حتى عاوز تبادل خبرات، أنا دايماً مرحب بالتواصل
+                            والتعاون.</p>
+                    </div>
+                    <div class="space-y-5 reveal d1">
+                        <a href="mailto:khaledaliabubakrali@gmail.com" class="flex items-center gap-3.5 group">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(var(--accent-1-rgb),.1)"><iconify-icon icon="lucide:mail"
+                                    style="color:var(--accent-1);font-size:.95rem"></iconify-icon></div>
+                            <div>
+                                <p class="text-[10px] mb-0.5" style="color:var(--text-muted)">البريد الإلكتروني</p>
+                                <p class="text-sm font-semibold group-hover:text-[var(--accent-1)] transition-colors"
+                                    style="color:var(--text-main)">khaledaliabubakrali@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="tel:+201115182924" class="flex items-center gap-3.5 group">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(var(--accent-2-rgb),.1)"><iconify-icon icon="lucide:phone"
+                                    style="color:var(--accent-2);font-size:.95rem"></iconify-icon></div>
+                            <div>
+                                <p class="text-[10px] mb-0.5" style="color:var(--text-muted)">رقم الهاتف</p>
+                                <p class="text-sm font-semibold group-hover:text-[var(--accent-2)] transition-colors"
+                                    style="color:var(--text-main)" dir="ltr">01115182924</p>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(20,184,166,.1)"><iconify-icon icon="lucide:map-pin"
+                                    style="color:#14b8a6;font-size:.95rem"></iconify-icon></div>
+                            <div>
+                                <p class="text-[10px] mb-0.5" style="color:var(--text-muted)">الموقع</p>
+                                <p class="text-sm font-semibold" style="color:var(--text-main)">جمهورية مصر العربية 🇪🇬
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 mt-8 reveal d2">
+                        <a href="https://github.com/5aldooon" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:github"></iconify-icon></a>
+                        <a href="https://linkedin.com/in/5aldooon" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:linkedin"></iconify-icon></a>
+                        <a href="https://wa.me/201115182924" target="_blank" class="sbtn"><iconify-icon
+                                icon="mdi:whatsapp"></iconify-icon></a>
+                    </div>
+                </div>
+                <div class="reveal d2">
+                    <form id="cf" class="glass rounded-2xl p-7" onsubmit="hs(event)">
+                        <div class="grid sm:grid-cols-2 gap-3.5 mb-3.5">
+                            <div><label class="text-xs font-semibold mb-1.5 block"
+                                    style="color:var(--text-main)">الاسم</label><input type="text" class="fi"
+                                    placeholder="اسمك الكريم" required></div>
+                            <div><label class="text-xs font-semibold mb-1.5 block"
+                                    style="color:var(--text-main)">البريد</label><input type="email" class="fi"
+                                    placeholder="بريدك الإلكتروني" required></div>
+                        </div>
+                        <div class="mb-3.5"><label class="text-xs font-semibold mb-1.5 block"
+                                style="color:var(--text-main)">الموضوع</label><input type="text" class="fi"
+                                placeholder="موضوع الرسالة" required></div>
+                        <div class="mb-5"><label class="text-xs font-semibold mb-1.5 block"
+                                style="color:var(--text-main)">الرسالة</label><textarea class="fi" rows="5"
+                                placeholder="اكتب رسالتك هنا..." required style="resize:none"></textarea></div>
+                        <button type="submit" class="btn-p w-full justify-center" id="sb"><iconify-icon
+                                icon="lucide:send"></iconify-icon> إرسال الرسالة</button>
+                        <div id="sm" class="hidden mt-3.5 p-3.5 rounded-xl text-sm text-center font-medium"
+                            style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:#34d399">
+                            <iconify-icon icon="lucide:check-circle"
+                                style="font-size:1rem;margin-left:4px;vertical-align:middle"></iconify-icon> تم إرسال
+                            رسالتك بنجاح! هرد عليك بأسرع وقت إن شاء الله 😊
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="sd"></div>
+
+    <footer class="py-8 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-xs" style="color:var(--text-muted)">© <span id="cy"></span> <span
+                    style="color:var(--accent-1);direction:ltr;display:inline-block">5aldooon</span></p>
+        </div>
+    </footer>
+
+    <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><iconify-icon
+            icon="lucide:chevron-up"></iconify-icon></button>
+
+    <div class="pm-overlay" id="pmOverlay" onclick="closePM(event)">
+        <div class="pm-panel" onclick="event.stopPropagation()">
+            <div class="pm-header">
+                <div class="tib" id="pmIcon" style="width:44px;height:44px;border-radius:10px"><iconify-icon
+                        id="pmIconI" icon="simple-icons:visualstudio"></iconify-icon></div>
+                <div class="flex-1">
+                    <h3 class="text-base font-bold" id="pmTitle" style="color:var(--text-main)">Program</h3>
+                    <p class="text-xs" id="pmDesc" style="color:var(--text-muted)">Description</p>
+                </div>
+                <button class="pm-close" onclick="closePM()"><iconify-icon icon="lucide:x"></iconify-icon></button>
+            </div>
+            <div class="pm-body" id="pmBody"></div>
+        </div>
+    </div>
+
+    <script>
+        var portfolioData = {
+            vs: [
+                { img: '', title: 'مشروع C++ - هيكل بيانات', desc: 'برنامج لإدارة هيكل البيانات باستخدام Visual Studio' },
+                { img: '', title: 'نظام إدارة طلاب', desc: 'نظام كامل لإدارة بيانات الطلاب' },
+                { img: '', title: 'مشروع خوارزميات', desc: 'تطبيق خوارزميات البحث والترتيب' },
+            ],
+            vsc: [
+                { img: '', title: 'مشروع ويب - HTML/CSS', desc: 'صفحة ويب تجريبية' },
+                { img: '', title: 'سكربت JavaScript', desc: 'سكربت تفاعلي' },
+            ],
+            sql: [
+                { img: '', title: 'قاعدة بيانات مكتبة', desc: 'تصميم قاعدة بيانات لمكتبة رقمية' },
+                { img: '', title: 'نظام حضور', desc: 'نظام تتبع الحضور بالـ SQL Server' },
+            ],
+            ps: [
+                { img: 'https://z-cdn-media.chatglm.cn/files/8917ea7c-2b1e-4615-ba7f-f6930bd0620b.png?auth_key=1877317535-6af3ab7c8f0d4821874f617b2a570e5d-0-d062431455ab5b4b3fd8068877505b0e', title: 'CORPORATE DESIGN — 2025', desc: 'بوستر دعائي بتصميم مؤسسي يجمع بين مشهد داخلي حديث وتايبوغرافي احترافي', badge: 'Poster Design', badgeColor: '#31a8ff' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/a333c3fa-d70c-4799-ae90-99a60b69c935.png?auth_key=1877317535-51642f21ecdf4f8ca08f912e6fc08451-0-6890a736a3c659fbec06267235436eac', title: 'قالب بوست إنستجرام — stamp frame', desc: 'تصميم قالب بإطار على شكل طابع بريدي مع تصميم UI كامل', badge: 'Social Media', badgeColor: '#e1306c' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/958286d2-a996-4772-9187-a98c0bd705ae.png?auth_key=1877317535-ae35b4f5277b4749aa470b3da77dd14b-0-edd2c589a6ca0ea45bc3c229a04ee727', title: 'شعار محل زهور — FL WERS', desc: 'تصميم شعار بخطوط خضراء أنيقة ترسم باقة زهور مع اسم مبتكر', badge: 'Logo Design', badgeColor: '#22c55e' },
+            ],
+            ai: [
+                { img: 'https://z-cdn-media.chatglm.cn/files/4f57dbad-bd5f-495d-99ed-e9d8b391f6e8.png?auth_key=1877312927-9a54388d9e9b47f7818deff847fdd23e-0-62e2be915351e721d685bc5db8241130', title: 'غلاف "الدراسات التاريخية — وثيقة"', desc: 'تصميم غلاف وثيقة تاريخية بأشكال هندسية بألوان كحلي وبني وسماوي', badge: 'Vector Design', badgeColor: '#ff9a00' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/c4ca6a88-17e7-4907-ae0d-a0725052e1bb.png?auth_key=1877312927-f29729999acf44328484e040c5272281-0-111bdb7d6069f95f616667019ee42487', title: 'رسم بياني دائري — تصنيفات عسكرية', desc: 'مخطط دائري يعرض 5 تصنيفات بألوان مميزة مع مفتاح رسومي', badge: 'Data Viz', badgeColor: '#38bdf8' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/cfa6b5da-a453-4803-9b10-23f05c252ae9.png?auth_key=1877312927-97160d61c27140f791951a6a6dc13945-0-4563868651a244cb6e88d0f0fe117599', title: 'رسم بياني عمودي — الانتشار الجغرافي', desc: 'مخطط أعمدة يوضح التوزيع الجغرافي بألوان متعددة ومقياس رقمي', badge: 'Data Viz', badgeColor: '#38bdf8' },
+            ],
+            ae: [
+                { img: '', title: 'إنترو فيديو', desc: 'شاشة افتتاحية لمحتوى' },
+                { img: '', title: 'موشن جرافيك', desc: 'حركة رسومية لشرح فكرة' },
+            ],
+            id: [
+                { img: 'https://z-cdn-media.chatglm.cn/files/c6a4c5c4-b7cf-4db9-bc28-992bc61900b5.png?auth_key=1877232233-6d4dc1cd01ab4a7f8f882eaf8fcb5e7a-0-c92aeb01eb1d95aab814abbae312d070', title: 'علم جمهورية مصر العربية 🇪🇬', desc: 'تصميم علم مصر بتفاصيل النسر الذهبي والشعار بدقة عالية', badge: 'أكاديمي', badgeColor: '#ef4444' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/1cd1ed9d-81f0-4383-b572-151e1f8d261f.png?auth_key=1877232233-6826ddbb29f14db9844ceeb0629b79c5-0-d054402ee2a949c735550113800efa7c', title: 'علم الجمهورية اللبنانية 🇱🇧', desc: 'تصميم علم لبنان مع شجرة الأرز الخضراء رمز السيادة', badge: 'أكاديمي', badgeColor: '#22c55e' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/48e91966-0380-4082-b11a-9ba816b770ae.png?auth_key=1877232233-12b6db66d81746b8a9be434ca329191c-0-b77a5ab4672973a9fa556fef164ecffa', title: 'علم جمهورية العراق 🇮🇶', desc: 'تصميم علم العراق مع عبارة "الله أكبر" بخط أخضر', badge: 'أكاديمي', badgeColor: '#22c55e' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/62a6c8c0-4901-4b0b-b396-cd5aef945bae.png?auth_key=1877232233-e154197cb7d940d8874c86e22e37e6df-0-bac9c855a1df06c34ed4d26e2255deb6', title: 'علم الجمهورية الجزائرية 🇩🇿', desc: 'تصميم علم الجزائر بهلال ونجمة حمراء على خلفية خضراء وبيضاء', badge: 'أكاديمي', badgeColor: '#22c55e' },
+            ],
+            canva: [
+                { img: 'https://z-cdn-media.chatglm.cn/files/aebf378c-f5b6-468b-8586-429962916bde.png?auth_key=1877319011-a7f33a497eee41c0bcfba1df7d6e7f5a-0-c688dcbeb58157c5b2d1894b87748201', title: 'إنفوجرافيك — خطوات تطوير Full Stack', desc: 'تصميم إنفوجرافيك يوضح 5 خطوات لتصبح مطور Full Stack', badge: 'Infographic', badgeColor: '#00c4cc' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/77979f9a-256f-40b6-9cad-ef7cb7e6d3f8.png?auth_key=1877319011-85037ac5a93449138af64816d2a02baf-0-53a9f10e80b117380255416b230ba407', title: 'تصميم توعوي — الصحة العقلية', desc: 'بوست توعوي عن الصحة العقلية مع صورة 3D للدماغ بخلفية نجومية', badge: 'Social Awareness', badgeColor: '#a78bfa' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/7acd148f-7f53-4714-9897-d2ec09c8ef67.png?auth_key=1877321344-b932b391a21646a78e263d5222b06e36-0-e182301f951c092fdd05391316b67f05', title: '<5aldooon> — تصميم هوية تقنية', desc: 'تصميم هوية بصرية بنمط نيون أبيض على خلفية شبكة سداسية سوداء', badge: 'Brand Identity', badgeColor: '#6366f1' },
+            ],
+            max: [
+                { img: 'https://z-cdn-media.chatglm.cn/files/74bccd34-2198-4bdd-84f7-ee2d80ed7f46.png?auth_key=1877311599-0eddef6e9b714d2db40e05f1da85f114-0-461247469de4d5984667502f3d7ea866', title: 'مشهد MAX 2025 — تجهيزات متنوعة', desc: 'مشهد 3D يضم نص "MAX 2025" بلمسة ذهبية مع أدوات معدنية بتأثيرات واقعية', badge: '3D Render', badgeColor: '#38bdf8' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/f701d558-c6e4-4bc8-8abc-c1c7be3afb3d.png?auth_key=1877311599-b9482af53b9f4cea95cc72a91b86e74d-0-11b9db6129daf28a9fbe79bcfb3d0e69', title: 'مشهد ثقافة الشاي — طاولة نحاسية', desc: 'مشهد 3D هادئ لطاولة شاي نحاسية مع إبريق وكؤوس وبخار ذهبي', badge: '3D Render', badgeColor: '#fbbf24' },
+                { img: 'https://z-cdn-media.chatglm.cn/files/228d4fb4-0fce-48c8-862e-ec7d58876769.png?auth_key=1877311599-d2f13571563c429a839a463522bcfcb1-0-e7d14fd667837ab32a0dd896e152bcd7', title: 'معرض مجسمات معدنية ملونة', desc: 'عرض مجموعة مجسمات معدنية متنوعة على سطح لامع بتأثيرات انعكاسية', badge: '3D Render', badgeColor: '#14b8a6' },
+            ],
+            word: [
+                { img: '', title: 'تقرير أكاديمي - تكنولوجيا التعليم', desc: 'تقرير بحثي شامل عن استخدام التقنية في التعليم مع تنسيق أكاديمي كامل' },
+                { img: '', title: 'قالب خطابات رسمية', desc: 'قالب جاهز للتعديل لخطابات رسمية بتنسيق احترافي' },
+                { img: '', title: 'كتيب تعريفي بقسم الحاسب الآلي', desc: 'كتيب PDF متعدد الصفحات يتعرف بالقسم والمقررات' },
+                { img: '', title: 'بحث عن هياكل البيانات', desc: 'بحث أكاديمي منسق يتناول أنواع هياكل البيانات مع أمثلة' },
+            ],
+            excel: [
+                { img: '', title: 'نظام حساب درجات الطلاب', desc: 'ملف شامل يتضمن جداول الدرجات والنسب المئوية مع دوال مشروطة' },
+                { img: '', title: 'داشبورد تحليل بيانات مبيعات', desc: 'لوحة تحليل بصرية تستخدم Pivot Tables ورسوم بيانية متعددة' },
+                { img: '', title: 'جدول متابعة حضور وانصراف', desc: 'نظام تسجيل الحضور اليومي مع حساب الإجماليات تلقائياً' },
+                { img: '', title: 'ميزانية مشروع تفصيلية', desc: 'جدول ميزانية يتضمن البنود والتكاليف والفروقات مع ملخص تنفيذي' },
+            ],
+            ppt: [
+                { img: '', title: 'عرض مشروع تخرج', desc: 'عرض تقديمي لمشروع تخرج' },
+                { img: '', title: 'عرض تدريسي', desc: 'شرح درس بشكل مرئي' },
+            ],
+            access: [
+                { img: '', title: 'نظام إدارة مكتبة', desc: 'قاعدة بيانات مكتبة كاملة مع نماذج وتقارير' },
+                { img: '', title: 'نظام تسجيل حضور طلاب', desc: 'قاعدة بيانات لتتبع الحضور مع استعلامات وتقارير' },
+                { img: '', title: 'قاعدة بيانات مخزن', desc: 'نظام إدارة مخزن مع واجهات مستخدم وعلاقات بين الجداول' },
+            ],
+        };
+
+        function openPM(key, title, desc, bgColor, iconColor, iconName) {
+            var overlay = document.getElementById('pmOverlay');
+            document.getElementById('pmTitle').textContent = title;
+            document.getElementById('pmDesc').textContent = desc;
+            document.getElementById('pmIcon').style.background = bgColor;
+            document.getElementById('pmIcon').style.color = iconColor;
+            document.getElementById('pmIconI').setAttribute('icon', iconName);
+
+            var body = document.getElementById('pmBody');
+            var items = portfolioData[key] || [];
+
+            if (items.length === 0) {
+                body.innerHTML = '<div class="empty-state"><iconify-icon icon="lucide:folder-open" style="font-size:2.5rem;color:#64748b;margin-bottom:1rem;display:inline-block"></iconify-icon><p class="text-sm font-medium mb-1" style="color:var(--text-muted)">مفيش أعمال محملة حالياً</p><p class="text-xs" style="color:var(--text-muted)">الشغل بتاعك في ' + title + ' هيظهر هنا قريباً</p></div>';
+            } else {
+                var html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">';
+                items.forEach(function (item) {
+                    var badgeHtml = '';
+                    if (item.badge) {
+                        badgeHtml = '<span class="port-badge" style="background:' + item.badgeColor + '15;color:' + item.badgeColor + ';border:1px solid ' + item.badgeColor + '30">' + item.badge + '</span>';
+                    }
+                    if (item.img) {
+                        html += '<div class="port-item"><img src="' + item.img + '" alt="' + item.title + '" loading="lazy"><div class="p-3"><h4 class="text-sm font-semibold mb-0.5" style="color:var(--text-main)">' + item.title + '</h4><p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">' + item.desc + '</p>' + badgeHtml + '</div></div>';
+                    } else {
+                        html += '<div class="port-item"><div class="w-full h-[180px] flex items-center justify-center" style="background:var(--glass-bg)"><div class="text-center"><iconify-icon icon="lucide:image-plus" style="font-size:1.8rem;color:#334155;margin-bottom:.5rem;display:inline-block"></iconify-icon><p class="text-[10px]" style="color:var(--text-muted)">صورة المشروع</p></div></div><div class="p-3"><h4 class="text-sm font-semibold mb-0.5" style="color:var(--text-main)">' + item.title + '</h4><p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">' + item.desc + '</p></div></div>';
+                    }
+                });
+                html += '</div>';
+                body.innerHTML = html;
+            }
+
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(function () {
+                if (typeof VanillaTilt !== 'undefined') {
+                    VanillaTilt.init(document.querySelectorAll('.pm-panel .port-item'), {
+                        max: 3, speed: 600, glare: true, 'max-glare': 0.04, scale: 1.01,
+                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+                    });
+                }
+            }, 150);
+        }
+
+        function closePM(e) {
+            if (e && e.target !== e.currentTarget && !e.target.closest('.pm-close')) return;
+            document.getElementById('pmOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePM(); });
+
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('preloader').classList.add('hidden');
+            }, Math.min(2500, performance.now() < 1000 ? 1500 : 500));
+        });
+
+        var ph = ['مبرمج C++ | حلّال مشاكل', 'مصمم جرافيك إبداعي', 'طالب تكنولوجيا تعليم', 'مستعد لتصميم المواقع', 'شغوف بالتعلم المستمر'];
+        var pi = 0, ci = 0, dl = false;
+        var te = document.getElementById('tt');
+        function tl() {
+            var c = ph[pi];
+            if (dl) {
+                te.textContent = c.substring(0, ci--);
+                if (ci < 0) { dl = false; pi = (pi + 1) % ph.length; setTimeout(tl, 400); return }
+            } else {
+                te.textContent = c.substring(0, ci++);
+                if (ci > c.length) { dl = true; setTimeout(tl, 2200); return }
+            }
+            setTimeout(tl, dl ? 25 : 70);
+        }
+        setTimeout(tl, 2400);
+
+        var nb = document.getElementById('navbar');
+        window.addEventListener('scroll', function () {
+            nb.classList.toggle('scrolled', scrollY > 50);
+            document.getElementById('btt').classList.toggle('visible', scrollY > 500);
+        });
+
+        var ss = document.querySelectorAll('section[id]');
+        var ns = document.querySelectorAll('.nl');
+        window.addEventListener('scroll', function () {
+            var c = '';
+            ss.forEach(function (s) { if (scrollY >= s.offsetTop - 200) c = s.id });
+            ns.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + c) });
+        });
+
+        var ob = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    e.target.querySelectorAll('.pfl').forEach(function (b) { b.style.width = b.dataset.width + '%' });
+                    e.target.querySelectorAll('.sn').forEach(function (n) { cu(n, +n.dataset.count) });
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) { ob.observe(el) });
+
+        function cu(el, t) {
+            var c = 0; var i = t / 35;
+            var tm = setInterval(function () {
+                c += i;
+                if (c >= t) { c = t; clearInterval(tm) }
+                el.textContent = Math.floor(c) + (t === 100 ? '%' : '+');
+            }, 35);
+        }
+
+        function toggleM() {
+            var m = document.getElementById('mm');
+            m.classList.toggle('open');
+            document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+        }
+        function closeM(e) { if (e.target === e.currentTarget) toggleM() }
+
+        function hs(e) {
+            e.preventDefault();
+            var b = document.getElementById('sb');
+            b.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon> جاري الإرسال...';
+            b.disabled = true;
+            setTimeout(function () {
+                b.innerHTML = '<iconify-icon icon="lucide:check"></iconify-icon> تم الإرسال!';
+                b.style.background = 'linear-gradient(135deg,#34d399,#10b981)';
+                document.getElementById('sm').classList.remove('hidden');
+                e.target.reset();
+                setTimeout(function () {
+                    b.innerHTML = '<iconify-icon icon="lucide:send"></iconify-icon> إرسال الرسالة';
+                    b.style.background = '';
+                    b.disabled = false;
+                    document.getElementById('sm').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        }
+
+        document.getElementById('cy').textContent = new Date().getFullYear();
+
+        (function () {
+            if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+                document.getElementById('cursorDot').style.display = 'none';
+                document.getElementById('cursorOutline').style.display = 'none';
+                document.body.style.cursor = 'auto';
+                return;
+            }
+            var dot = document.getElementById('cursorDot');
+            var outline = document.getElementById('cursorOutline');
+            document.addEventListener('mousemove', function (e) {
+                dot.style.left = e.clientX + 'px';
+                dot.style.top = e.clientY + 'px';
+                outline.style.left = e.clientX + 'px';
+                outline.style.top = e.clientY + 'px';
+            });
+            document.querySelectorAll('a, button, .tc, .port-item, .info-card, .road-card, .sbtn, .btn-p, .sc').forEach(function (el) {
+                el.addEventListener('mouseenter', function () { document.body.classList.add('cursor-hover') });
+                el.addEventListener('mouseleave', function () { document.body.classList.remove('cursor-hover') });
+            });
+        })();
+
+        if (typeof VanillaTilt !== 'undefined') {
+            VanillaTilt.init(document.querySelectorAll('.info-card, .sc, .tc, .road-card'), {
+                max: 4, speed: 800, glare: true, 'max-glare': 0.05, scale: 1.01,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+            });
+        }
+    </script>
+</body>
+
+</html>
